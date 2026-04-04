@@ -1,5 +1,13 @@
 import pandas as pd
 
+excel = pd.ExcelFile("library.xlsx")
+
+for sheet in excel.sheet_names:
+    df = pd.read_excel(excel, sheet_name=sheet)
+    df.to_csv(sheet + ".csv", index=False)
+
+print("All sheets converted")
+
 file = "technical coding 2Library Management 1.xlsx"
 
 # ---------------- LOGIN ----------------
